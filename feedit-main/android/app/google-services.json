@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1083895188411",
+    "project_id": "feedit-408c3",
+    "storage_bucket": "feedit-408c3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1083895188411:android:9a431d05792fbc0b8f929e",
+        "android_client_info": {
+          "package_name": "com.example.feedit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD77vzAY79WnAf__9umgFDmbLmJH9EXUDk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
