@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart'; 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // <-- ADDED THIS IMPORT
 import 'firebase_options.dart';                    
 import 'core/theme.dart';
-import 'views/onboarding.dart'; // IMPORT THE NEW ONBOARDING VIEW
+import 'views/onboarding.dart';
 import 'services/notification.dart';
 
 void main() async {
   // Ensure bindings are initialized before calling async setup methods
   WidgetsFlutterBinding.ensureInitialized();
   
+  // <-- ADDED THIS LINE: Load the .env file BEFORE Firebase boots up
+  await dotenv.load(fileName: ".env"); 
+
   // Initialize Firebase before anything else boots up
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

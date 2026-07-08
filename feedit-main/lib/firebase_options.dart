@@ -3,6 +3,7 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // <-- ADDED THIS IMPORT
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
@@ -49,16 +50,18 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyD77vzAY79WnAf__9umgFDmbLmJH9EXUDk',
+  // <-- CHANGED TO A GETTER METHOD (Removed 'const', added 'get =>')
+  static FirebaseOptions get android => FirebaseOptions(
+    apiKey: dotenv.env['ANDROID_API_KEY'] ?? '',
     appId: '1:1083895188411:android:9a431d05792fbc0b8f929e',
     messagingSenderId: '1083895188411',
     projectId: 'feedit-408c3',
     storageBucket: 'feedit-408c3.firebasestorage.app',
   );
 
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBQ8KVIbD-CuxKnhjKnT8j-wUIFB1GEh64',
+  // <-- CHANGED TO A GETTER METHOD AND FIXED TO IOS_API_KEY
+  static FirebaseOptions get ios => FirebaseOptions(
+    apiKey: dotenv.env['IOS_API_KEY'] ?? '', 
     appId: '1:1083895188411:ios:193e5ecc038dd7988f929e',
     messagingSenderId: '1083895188411',
     projectId: 'feedit-408c3',
